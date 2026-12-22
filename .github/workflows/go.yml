@@ -39,9 +39,11 @@ jobs:
     -
         name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
-    -
-        name: Build and push
-        uses: docker/build-push-action@v7
+   -    
+        name: Build and Push
+        uses: docker/build-push-action@v6
         with:
-          push: true
-          tags: user/kahfimb/belajar-ci:latest
+        context: .
+        platforms: linux/amd64,linux/arm64
+        push: true
+        tags: ${{ secrets.DOCKER_USERNAME }}/belajar-ci:latest
